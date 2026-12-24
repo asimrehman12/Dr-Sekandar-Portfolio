@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ───────────── meta ───────────── -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ───────────── title & description ───────────── -->
+  <title>Dr. Sekandar Zaman | General Physician</title>
+  <meta name="description"
+        content="professional portfolio of Dr. Sekandar Zaman, General Physician.">
+
+  <!-- ───────────── open graph ───────────── -->
+  <meta property="og:title" content="Dr. Sekandar Zaman | General Physician">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="physician portfolio.">
+
+  <!-- ───────────── canonical ───────────── -->
+  <link rel="canonical" href="https://example.com/index.html">
+
+  <!-- ───────────── favicon ───────────── -->
+  <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142C46'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='%232D9C95' text-anchor='middle'%3ESZ%3C/text%3E%3C/svg%3E">
+
+  <!-- ───────────── fonts ───────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+
+  <!-- ───────────── styles ───────────── -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- ───────────── scripts ───────────── -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Header is rendered by js/main.js (renderHeader) -->
+  <header id="site-header"></header>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         HERO
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="hero" id="home">
+      <div class="container">
+
+        <!-- Copy -->
+        <div>
+          <p class="eyebrow">General Physician</p>
+          <h1>Professional Care. A Clearer Path to Better Health.</h1>
+          <p>
+            I'm Dr. Sekandar Zaman, a general physician. My practice brings together medical education,
+            postgraduate qualifications and a commitment to thoughtful, patient-centred care.
+          </p>
+
+          <div class="cta">
+            <a class="btn btn-primary" href="contact.html#appointment">Book an Appointment</a>
+            <a class="btn btn-ghost" href="#about">Explore Profile</a>
+          </div>
+        </div>
+
+        <!-- Portrait frame (src injected by js/main.js via data-img) -->
+        <div class="frame">
+          <!-- TEMPORARY IMAGE: replace with the doctor's approved portrait (SITE.img.portrait) -->
+          <img data-img="portrait"
+               alt="Dr. Sekandar Zaman, General Physician"
+               width="800" height="900"
+               fetchpriority="high">
+          <div class="float">
+            <strong>MBBS · FCPS · MRCP</strong>
+            <small>Provisional</small>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         HIGHLIGHTS STRIP  (filled by renderHighlights)
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="strip">
+      <div class="container">
+        <div id="highlights"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         ABOUT
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="about">
+      <div class="container split">
+
+        <!-- Image injected by js/main.js via data-img -->
+        <img data-img="about"
+             alt="Dr. Sekandar Zaman in consultation"
+             loading="lazy"
+             width="800" height="900">
+
+        <div class="reveal">
+          <p class="eyebrow">About Me</p>
+          <h2>A Commitment to Informed, Attentive Care.</h2>
+
+          <!-- DEMO biography (first person): must be replaced with a doctor-approved biography -->
+          <p>
+            I'm a medical professional whose background combines medical education and postgraduate
+            qualifications. My professional journey reflects a commitment to continued learning,
+            thoughtful clinical assessment and patient-centred care.
+          </p>
+
+          <a class="btn btn-ghost" href="about.html">Read My Background</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         EXPERTISE  (grid filled by renderExpertise)
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="expertise" class="alt">
+      <div class="container">
+        <div class="head">
+          <p class="eyebrow">Clinical expertise</p>
+          <h2>Areas of Practice</h2>
+          <p class="demo">
+            
+          </p>
+        </div>
+        <div class="grid3" id="expertise-grid"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         QUALIFICATIONS  (list filled by renderQualifications)
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="qualifications">
+      <div class="container split">
+        <div class="head">
+          <p class="eyebrow">Qualifications</p>
+          <h2>Medical Education and Postgraduate Training</h2>
+          <p>
+            Provisional details, to be verified against my original certificates.
+            This Portfolio does not independently verify qualifications.
+          </p>
+        </div>
+        <ul class="tl" id="qual-list"></ul>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         EXPERIENCE  (list filled by renderExperience)
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="experience" class="alt">
+      <div class="container split">
+        <div class="head">
+          <p class="eyebrow">Professional experience</p>
+          <h2>Career Timeline</h2>
+        </div>
+        <ul class="tl" id="exp-list"></ul>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PRACTICE  (filled by renderPractice)
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="practice-sec">
+      <div class="container">
+        <div class="head">
+          <p class="eyebrow">Current practice</p>
+          <h2>Practice Information</h2>
+        </div>
+        <div id="practice"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         INSIGHTS  (articles filled by renderArticles — limit via data-limit)
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="insights" class="alt">
+      <div class="container">
+        <div class="head">
+          <p class="eyebrow">Health insights</p>
+          <h2>From the Journal</h2>
+          <p>Demonstration articles.</p>
+        </div>
+        <div class="arts" id="articles" data-limit="3"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         CALL-TO-ACTION BAND
+         ═══════════════════════════════════════════════════════════ -->
+    <section class="ctasec">
+      <div class="container">
+        <div class="band">
+          <h2>Take the Next Step Towards Informed Care.</h2>
+          <p>
+            Explore the available appointment options and connect with the practice
+            through its approved booking channel.
+          </p>
+          <a class="btn btn-light" href="contact.html#appointment">Request an Appointment</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer is rendered by js/main.js (renderFooter) -->
+  <footer id="site-footer"></footer>
+
+</body>
+</html>
