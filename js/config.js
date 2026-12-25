@@ -62,12 +62,19 @@ const SITE = {
   hours:          "11 Am - 12 Am",
   appointmentUrl: "",                            // DEMO — empty = demo state; set to approved booking URL
 
-    /* ---------- map (OpenStreetMap) ---------- */
+  /* ---------- map (Google Maps embed) ---------- */
   map: {
-    lat: 24.49630173112509,     // DEMO — Abu Dhabi centre. Replace with exact clinic coordinates.
-    lon: 54.40869237853877,
-    zoom: 15,         // 13 = city, 15 = neighbourhood, 17 = street level
-    label: "Practice location",
+    embedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d162.80174440878014!2d54.40853430291624!3d24.49634369122535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5e687d00000001%3A0x949b9669cc3150cd!2sVia%20Medica%20International%20Healthcare%20LLC!5e1!3m2!1sen!2s!4v1798202813392!5m2!1sen!2s",
+    directionsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Via+Medica+International+Healthcare+LLC+Abu+Dhabi",
+    label: "Via Medica International Healthcare — Abu Dhabi",
+  },
+
+  /* ---------- developer credit ---------- */
+  credit: {
+    name: "Asim Rehman",
+    url:  "https://my-portfolio-ash23.vercel.app/",   // ← replace with your real portfolio URL
   },
 
   /* ----------social---------- */

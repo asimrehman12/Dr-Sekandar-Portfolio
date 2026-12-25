@@ -19,6 +19,8 @@ const appointmentButton = (className, label) => {
 
 const currentPage = () => location.pathname.split('/').pop() || 'index.html';
 
+const waNumber = () => String(SITE.whatsapp || "").replace(/\D/g, "");
+
 /* ------------------------ header, footer, year ------------------------ */
 
 function renderChrome() {
@@ -89,6 +91,14 @@ function renderFooter() {
       <span>
         <a href="privacy.html">Privacy Policy</a>
         <a href="disclaimer.html">Medical Disclaimer</a>
+      </span>
+    </div>
+    <div class="container fcredit">
+      <span>Designed &amp; Developed by
+        <a href="${SITE.credit.url}" target="_blank" rel="noopener"
+   style="color:#2D9C95;text-decoration:underline;text-underline-offset:3px;font-weight:600;cursor:pointer;">
+  ${SITE.credit.name}
+</a>
       </span>
     </div>
     <button class="totop" aria-label="Back to top">${icon('arrow-up')}</button>`;
@@ -248,27 +258,26 @@ function renderPractice() {
   const container = $('#practice');
   if (!container) return;
 
-  const { lat, lon, zoom, label } = SITE.map;
-  const embedUrl = osmEmbedUrl({ lat, lon, zoom });
-  const viewUrl  = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=${zoom}/${lat}/${lon}`;
-
   container.innerHTML = `
     <div class="card">
       <h3>${SITE.clinic}</h3>
       <p>${SITE.address}</p>
       <p>${SITE.phone}</p>
       <p>${SITE.hours}</p>
-      <a class="btn btn-ghost" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost" href="https://wa.me/${waNumber()}" target="_blank" rel="noopener">WhatsApp</a>
     </div>
-    <div class="map-embed">
-      <iframe
-        src="${embedUrl}"
-        title="${label}"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        style="border:0"></iframe>
-      <a class="map-link" href="${viewUrl}" target="_blank" rel="noopener">
-        Open in OpenStreetMap ↗
+
+    <div class="map-wrap">
+      <div class="map">
+        <iframe
+          src="${SITE.map.embedUrl}"
+          title="${SITE.map.label}"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <a class="map-link" href="${SITE.map.directionsUrl}" target="_blank" rel="noopener">
+        Get directions on Google Maps ↗
       </a>
     </div>`;
 }

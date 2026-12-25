@@ -45,6 +45,24 @@ section{padding-block:var(--s)}.alt{background:var(--bg)}
 #site-footer h4{color:#fff;font-size:.95rem}#site-footer a{display:block;text-decoration:none;padding:3px 0}#site-footer a:hover{color:var(--teal)}.flogo{color:#fff;font-family:Manrope}
 .social{display:flex;gap:10px}.social a{width:40px;height:40px;border:1px solid #2b4560;border-radius:50%;display:grid!important;place-items:center;padding:0!important}.social svg{width:18px;height:18px}
 .fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #1f3650;margin-top:44px;padding-block:20px}.fbot a{display:inline!important;margin-left:16px}
+/* Developer credit — footer bottom line */
+.fcredit {
+  text-align: center;
+  padding: 0.9rem 0 1.4rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.fcredit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.fcredit a:hover {
+  opacity: 1;
+  color: #2D9C95;   /* accent used elsewhere on the site */
+}
 .totop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:.25s;display:grid;place-items:center;z-index:40}.totop.show{opacity:1;pointer-events:auto}
 .pagehead{background:var(--bg);padding-block:64px 48px}.prose{max-width:720px}.prose h2{font-size:1.5rem;margin-top:1.6em}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.chip{border:1px solid var(--line);background:#fff;padding:8px 18px;border-radius:99px;cursor:pointer;font:600 .85rem Manrope;color:var(--navy)}.chip[aria-pressed=true]{background:var(--navy);color:#fff}
@@ -85,28 +103,47 @@ label{display:block;font-weight:600;color:var(--navy);margin-bottom:6px}.fld{mar
 .stack{display:grid;gap:20px;align-content:start}.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.stack h2{font-size:1.4rem}
 select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
 .status{margin:14px 0 0;font-size:.92rem}.status a{color:var(--teal);font-weight:600}
-/* ---------- OpenStreetMap embed ---------- */
-.map-embed {
+
+/* ---------- Google Maps embed ---------- */
+/* Wrapper keeps map + link together in the grid cell */
+.map-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 320px;      /* matches typical card height */
+}
+
+/* The actual box that holds the iframe */
+.map {
+  position: relative;
+  flex: 1 1 auto;         /* fill remaining height of wrapper */
+  min-height: 280px;
   width: 100%;
   overflow: hidden;
   border-radius: 8px;
   background: #eef1f5;
+  border: 1px solid rgba(20, 44, 70, 0.08);
 }
 
-.map-embed iframe {
+/* Iframe fills the box completely */
+.map iframe {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 4 / 3;     /* try 16 / 9 for a wider banner */
+  height: 100%;
   display: block;
   border: 0;
 }
 
 .map-link {
-  display: inline-block;
-  margin-top: 0.5rem;
+  flex: 0 0 auto;
   font-size: 0.85rem;
   color: #2D9C95;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
-.map-link:hover { text-decoration: underline; }
+.map-link:hover {
+  color: #142C46;
+}
 
